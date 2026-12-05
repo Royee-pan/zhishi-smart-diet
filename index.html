@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ee">
+<title>智食 · 今天该吃什么</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%232f7d4f'/><circle cx='16' cy='16' r='7.5' fill='none' stroke='%23ffffff' stroke-width='2.4'/><path d='M16 16V9.5M16 16l4.5 2.8' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= 登录 / 封面 ================= -->
+<div id="login" class="login-screen hidden">
+  <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="float-food" id="floatFood" aria-hidden="true"></div>
+
+  <div class="login-wrap">
+    <div class="brand-hero">
+      <div class="hero-eyebrow">
+        <span class="dotmark">智</span>
+        <span class="hero-en">SMARTDIET</span>
+        <span class="hero-line"></span>
+      </div>
+
+      <h1 class="hero-title" id="heroTitle" aria-label="智食">
+        <span style="--i:0">智</span><span style="--i:1">食</span>
+      </h1>
+
+      <div class="hero-tag">
+        <span style="--i:0">今</span><span style="--i:1">天</span><span style="--i:2">吃</span><span style="--i:3">什</span><span style="--i:4">么</span><span class="brush" style="--i:5">，</span><span class="tag-em" style="--i:6">它替你算好了</span>
+        <i class="tag-underline"></i>
+      </div>
+
+      <p class="hero-lead" style="--i:8">按你的年龄分期、基础疾病、训练强度和做饭时间，<br>排出今天的餐单。选中哪道，就自动记进今天。</p>
+
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="login-art" id="loginArt"></div>
+
+    <div class="login-card" style="--i:10">
+      <div class="field">
+        <label>用户名</label>
+        <input id="authName" type="text" placeholder="给自己起个名字" autocomplete="username" maxlength="16">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input id="authPass" type="password" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <button class="btn primary block" id="authSubmit">登录</button>
+      <div class="err" id="authErr"></div>
+      <div class="switch-line">
+        <span id="authSwitchTip">还没有账号？</span>
+        <button id="authSwitch">注册一个</button>
+      </div>
+    </div>
+
+    <p class="hint">数据保存在这台设备的浏览器里，按账号隔离。换设备不会同步，但可以随时导出备份。</p>
+  </div>
+</div>
+
+<!-- ================= 主应用 ================= -->
+<div id="app" class="hidden">
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <h1 id="headTitle">今日</h1>
+          <div class="sub" id="headSub"></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="avatar" id="headAvatar">智</div>
+      </div>
+    </header>
+    <main id="main"></main>
+  </div>
+
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <button class="tab on" data-tab="today">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 12.5h3l2-5 3 10 2.5-6h5.5"/>
+        </svg>
+        <span>今日</span>
+      </button>
+      <button class="tab" data-tab="log">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>
+        </svg>
+        <span>找菜</span>
+      </button>
+      <button class="tab" data-tab="history">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 19V9M9.5 19V5M15 19v-7M20.5 19v-4"/>
+        </svg>
+        <span>回顾</span>
+      </button>
+      <button class="tab" data-tab="me">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>
+        </svg>
+        <span>我的</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div id="sheetMount"></div>
+<div id="toastMount"></div>
+
+<script src="data.js"></script>
+<script src="photos.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

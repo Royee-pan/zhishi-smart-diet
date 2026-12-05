@@ -1,0 +1,11 @@
+# 原始生成图（1024×1024，带完整 AIGC 标识）只留本地，不进仓库
+# 仓库里用的是 img/dish/*.jpg —— 已按界面构图裁切并压缩
+img/raw/
+
+# 测试依赖
+node_modules/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
