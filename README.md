@@ -11,9 +11,10 @@
 
 | 入口 | 链接 |
 | --- | --- |
-| GitHub Pages（部署后自动生成） | `https://<你的用户名>.github.io/<仓库名>/` |
+| **在线体验（GitHub Pages）** | **https://royee-pan.github.io/zhishi-smart-diet/** |
+| 源码仓库 | https://github.com/Royee-pan/zhishi-smart-diet |
 
-> 部署步骤见 [部署到 GitHub Pages.md](./部署到%20GitHub%20Pages.md)。
+> 手机浏览器直接打开即可，无需安装任何环境。部署与复现步骤见 [部署到 GitHub Pages.md](./部署到%20GitHub%20Pages.md)。
 
 ---
 
